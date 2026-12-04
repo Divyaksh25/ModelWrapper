@@ -1,0 +1,36 @@
+[server]
+host = "127.0.0.1"          # the booth and the screen run on this PC; "0.0.0.0" lets other devices open /screen
+port = 8766                 # demo2 uses 8765, so both can be installed side by side
+backend = "sdxl"            # mock | sdxl
+admin_key = "change-me"     # booth controls from any machine other than this PC need it; change before the event
+queue_max = 20
+open_browser = true         # open the booth and the screen in the default browser once the models are loaded
+keep_photos = true          # false = photos and heroes are kept in memory only: nothing on disk, all gone when the server stops
+
+[hero]
+sheet = "assets/hero_sheet.jpg"   # the character sheet
+box = [130, 555, 490, 869]        # crop of the sheet used as the base portrait (x0, y0, x1, y1): the neutral bust
+background = [241, 226, 203]      # sheet background colour, used to pad the crop to a square
+prompt = "portrait of a superhero {who}, dark hair with a blonde streak, translucent blue visor over the eyes, yellow shirt with blue collar, painterly digital illustration, white sticker outline, beige background"
+who = ["person", "man", "woman"]  # booth choices for {who}; the first is the default
+visor = 0.8                       # 0-1: how strongly the hero's visor is laid over the pasted face before repainting
+visor_after = 0.5                 # 0-1: the visor laid over the finished image as translucent glass (0 = off)
+
+[generation]
+strength = 0.75             # how much is repainted: 0.5 = closer to the photo, 1.0 = closer to the drawing
+face_scale = 1.0            # IP-Adapter FaceID strength (identity); 0.6-1.5
+size = 1024
+seed = 0                    # 0 = random per person; any other value = fixed
+mock_delay = 1.5            # seconds per image for the mock backend
+
+[models]
+dir = "models"                      # face models downloaded by setup.bat
+sdxl_dir = "../demo2/models"        # SDXL weights shared with demo2; set to "models" if this folder runs alone
+base = "stabilityai/stable-diffusion-xl-base-1.0"
+lightning_repo = "ByteDance/SDXL-Lightning"
+lightning_unet = "sdxl_lightning_4step_unet.safetensors"
+vae = "madebyollin/sdxl-vae-fp16-fix"
+faceid_repo = "h94/IP-Adapter-FaceID"
+faceid = "ip-adapter-faceid_sdxl.bin"
+face_detector = "yunet/face_detection_yunet_2023mar.onnx"
+arcface = "insightface/w600k_r50.onnx"

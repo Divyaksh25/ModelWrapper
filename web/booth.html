@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero booth</title>
+<link rel="stylesheet" href="/web/style.css">
+<script src="/web/booth.js" defer></script>
+</head>
+<body>
+<div class="booth">
+  <header class="b-head">
+    <img class="logo" src="/web/logo.png" alt="Kraft Engine" width="230" height="116">
+    <h1>Hero booth</h1>
+    <p class="status" id="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <div class="cam">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="guide" aria-hidden="true"></div>
+      <div class="count" id="count" aria-live="assertive"></div>
+      <div class="flash" id="flash"></div>
+      <div class="nocam" id="nocam" hidden></div>
+    </div>
+    <div class="controls">
+      <button class="btn primary shoot" id="shoot" disabled>Take photo</button>
+      <div class="seg" id="who" role="group" aria-label="Hero wording"></div>
+      <select id="camera" aria-label="Camera"></select>
+      <span class="hint">Space = take photo</span>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </main>
+
+  <aside class="b-side">
+    <div class="card">
+      <p class="label">Queue</p>
+      <div class="row">
+        <button class="btn small" id="pause">Pause</button>
+        <button class="btn small" id="clear">Clear queue</button>
+        <a class="btn small" href="/screen" target="_blank" rel="noopener">Open screen</a>
+      </div>
+    </div>
+    <div class="card">
+      <p class="label">Results</p>
+      <div class="list" id="list"><p class="empty">No heroes yet.</p></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn small danger" id="delete-all">Delete all photos</button>
+      </div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>
